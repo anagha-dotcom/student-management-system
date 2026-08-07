@@ -13,7 +13,7 @@ def add_student(sid,name,age,course,marks):
         "marks" : marks,
     }
     students.append(student)
-    print(f" Added {name} AND (ID:{sid})")
+    print(f" ADDED {name} WITH (ID:{sid})")
 
 def view_all_students():
     if not students:
@@ -21,19 +21,20 @@ def view_all_students():
         return
     
     for s in students:
+        print("STUDENT DETAILS ARE : ")
         if s['marks']:
             avg=(sum(s["marks"])/(len(s["marks"])))
         else:
             avg=0
 
-        print("STUDENT DETAILS ARE : ")
+       
         print(f"[{s['sid']}] {s['name']} | Age: {s['age']} | Avg: {avg:.1f}")
 
 def update_student(sid,**changes):
     for s in students:
         if s["sid"] == sid:
             s.update(changes)
-            print(f"UPDATED {sid} WITH {changes}")
+            print(f"UPDATED SID:{sid} WITH {changes}")
             return
             
     print("STUDENT NOT FOUND")
@@ -58,14 +59,14 @@ def search_student():
     try:
                 choice= int(input("ENTER YOUR CHOICE: "))
     except ValueError:
-                print("ENTER THE VALID CHOICE")
+                print("ENTER THE VALID CHOICE!")
                 return
 
     if choice == 1 :
         try:
             sid = int(input("ENTER YOUR STUDENT ID: "))
         except ValueError:
-            print("ID MUST BE A NUMBER")
+            print("ID MUST BE A NUMBER!")
             return
         
         for s in students :
@@ -82,14 +83,14 @@ def search_student():
                     print(f"SID:{s['sid']} NAME :{s['name']} AGE :{s['age']} COURSE:{s['course']} MARKS :{s['marks']}")
                     return
     else:
-         print("ENTER A VALID CHOICE ")
+         print("ENTER A VALID CHOICE !")
          return
                   
-    print("STUDENT NOT FOUND")
+    print("STUDENT NOT FOUND!")
 
 
 while True :
-    print("----STUDENT MANAGEMENT SYSTEM----")
+    print("\n----STUDENT MANAGEMENT SYSTEM----")
     print("1:ADD STUDENT")
     print("2:VIEW ALL STUDENTS")
     print("3:UPDATE STUDENT")
@@ -104,33 +105,40 @@ while True :
         continue
 
     if choice == 1:
+
         try:
             sid = int(input("ENTER YOUR STUDENT ID: "))
         except ValueError:
-            print("ID MUST BE A NUMBER")
+            print("ID MUST BE A NUMBER!")
             continue
+
         name=input("ENTER YOUR NAME :")
+
         try:
             age = int(input("ENTER YOUR AGE: "))
         except ValueError:
-            print("AGE MUST BE A NUMBER")
+            print("AGE MUST BE A NUMBER!")
             continue
+
         course=input("ENTER YOUR COURSE :")
+
         marks=[]
         try:
             num_of_subjects = int(input("ENTER THE NUMBER OF SUBJECTS: "))
         except ValueError:
-            print("ENTER A VALID NUMBER")
+            print("ENTER A VALID NUMBER!")
             continue
+
         for i in range(num_of_subjects):
             while True:
                 try:
-                    mark = int(input(f"ENTER THE MARKS {i+1}: "))
+                    mark = int(input(f"ENTER MARKS OF {i+1}: "))
                     marks.append(mark)
                     break
                 except ValueError:
-                    print("MARKS MUST BE A NUMBER")
+                    print("MARKS MUST BE A NUMBER!")
                     continue
+
         add_student(sid,name,age,course,marks)
 
     elif choice == 2:
@@ -140,7 +148,7 @@ while True :
         try:
             sid = int(input("ENTER YOUR STUDENT ID: "))
         except ValueError:
-            print("ID MUST BE A NUMBER")
+            print("ID MUST BE A NUMBER!")
             continue
 
         print("WHAT DO YOU WANT TO UPDATE:")
@@ -151,7 +159,7 @@ while True :
         try:
             new_choice = int(input("ENTER YOUR CHOICE: "))
         except ValueError:
-            print("PLEASE ENTER A NUMBER")
+            print("PLEASE ENTER A NUMBER!")
             continue
 
         if new_choice == 1:
@@ -162,7 +170,7 @@ while True :
             try:
                     age = int(input("NEW AGE: "))
             except ValueError:
-                    print("AGE MUST BE A NUMBER")
+                    print("AGE MUST BE A NUMBER!")
                     continue
             update_student(sid, age=age)
 
@@ -174,19 +182,19 @@ while True :
             try:
                 marks = list(map(int, input("ENTER MARKS: ").split()))
             except ValueError:
-                print("MARK MUST BE A NUMBER")
+                print("MARK MUST BE A NUMBER!")
                 continue
 
             update_student(sid, marks=marks)
 
         else:
-            print("INVALID CHOICE")
+            print("INVALID CHOICE!")
 
     elif choice == 4:
         try:
             sid = int(input("ENTER YOUR STUDENT ID: "))
         except ValueError:
-            print("ID MUST BE A NUMBER")
+            print("ID MUST BE A NUMBER!")
             continue
         delete_student(sid)
 
